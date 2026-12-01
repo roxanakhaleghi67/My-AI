@@ -10,18 +10,22 @@ from typing import Dict
 
 from langchain.chains import ConversationChain
 from langchain.memory import ConversationBufferMemory
-from langchain_community.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI
 
 DEFAULT_SESSION_ID = "default"
-MODEL_NAME = "gpt-4"
-TEMPERATURE = 0.3
+DEFAULT_MODEL = "gpt-4o-mini"
+DEFAULT_TEMPERATURE = 0.3
 
 _llm = None
 _chains: Dict[str, ConversationChain] = {}
 
 
 def _get_llm() -> ChatOpenAI:
-    """Create the chat model on first use and require the API key then."""
+    """Create the chat model on first use and require the API key then.
+
+    The model and temperature can be overridden with the ``OPENAI_MODEL`` and
+    ``OPENAI_TEMPERATURE`` environment variables.
+    """
     global _llm
     if _llm is None:
         api_key = os.getenv("OPENAI_API_KEY")
@@ -31,9 +35,9 @@ def _get_llm() -> ChatOpenAI:
                 "or in a .env file before calling the model."
             )
         _llm = ChatOpenAI(
-            openai_api_key=api_key,
-            temperature=TEMPERATURE,
-            model_name=MODEL_NAME,
+            api_key=api_key,
+            model=os.getenv("OPENAI_MODEL", DEFAULT_MODEL),
+            temperature=float(os.getenv("OPENAI_TEMPERATURE", DEFAULT_TEMPERATURE)),
         )
     return _llm
 

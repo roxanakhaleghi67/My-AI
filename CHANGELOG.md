@@ -9,6 +9,11 @@ All notable changes to this project are documented here.
 - `GET /health` liveness endpoint that works without an API key.
 - Optional `.env` loading through `python-dotenv`.
 - `.dockerignore`.
+- Configurable `OPENAI_MODEL` and `OPENAI_TEMPERATURE` environment variables.
+- Tests for the `/chat` endpoint (stubbed model), the storage layer and `/health`.
+
+### Changed
+- Switched to the maintained `langchain_openai.ChatOpenAI` import.
 
 ### Fixed
 - Docker image now imports the application as a package (`app.main:app`); the startup no longer
